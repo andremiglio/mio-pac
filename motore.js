@@ -61,7 +61,7 @@
     const q = {}, costo = {};
     ids.forEach(k => { q[k] = 0; costo[k] = 0; });
     let versato = 0, tasse = 0, maxScost = 0, venduto = 0;
-    const flussi = [], storia = [];
+    const flussi = [], storia = [], serie = [];
     for (let i = inizio; i <= fine; i++) {
       const p = Object.fromEntries(ids.map(k => [k, prezzo(E[k], i)]));
       const valori = Object.fromEntries(ids.map(k => [k, q[k] * p[k]]));
@@ -76,6 +76,7 @@
       ids.forEach(k => { q[k] += acq[k] / p[k]; costo[k] += acq[k]; });
       versato += v;
       flussi.push([(i - inizio) / 12, -v]);
+      serie.push({ mese: ms(i), versato, valore: ids.reduce((s, k) => s + q[k] * p[k], 0) });
       if (modo === 'vendi' && i > inizio && i % 12 === 0) {           // gennaio: ribilancia vendendo
         const val = Object.fromEntries(ids.map(k => [k, q[k] * p[k]]));
         const t = ids.reduce((s, k) => s + val[k], 0);
@@ -104,10 +105,24 @@
     const r = irr(flussi.concat([[anni, valore]]));
     return {
       modo, inizio: ms(inizio), fine: ms(fine), mesi: fine - inizio + 1, versato, valore, tasse, venduto,
-      tassaUscita, netto: valore - tassaUscita, maxScost, storia,
+      tassaUscita, netto: valore - tassaUscita, maxScost, storia, serie,
       rendimento: anni > 0.5 && r != null ? r * 100 : null,
       pesiFinali: Object.fromEntries(ids.map(k => [k, valore ? valori[k] / valore * 100 : 0])),
     };
+  }
+
+  // Come si è comportato un mix di ETF (investimento unico, pesi mantenuti ogni mese)
+  function profilo(etf, pesi, da) {
+    const ids = Object.keys(pesi);
+    const s = Math.max(mi(da), ...ids.map(k => mi(etf[k].dal))), f = Math.min(...ids.map(k => ultimoMese(etf[k])));
+    let v = 1, picco = 1, calo = 0, annoPrima = 1, peggiorAnno = 0;
+    for (let i = s + 1; i <= f; i++) {
+      let r = 0;
+      ids.forEach(k => { r += pesi[k] * (prezzo(etf[k], i) / prezzo(etf[k], i - 1) - 1); });
+      v *= 1 + r; picco = Math.max(picco, v); calo = Math.min(calo, v / picco - 1);
+      if (i % 12 === 0) { peggiorAnno = Math.min(peggiorAnno, v / annoPrima - 1); annoPrima = v; }
+    }
+    return { da: ms(s), rendimento: (Math.pow(v, 12 / (f - s)) - 1) * 100, calo: calo * 100, peggiorAnno: peggiorAnno * 100 };
   }
 
   // Cosa comprare questo mese
@@ -116,6 +131,6 @@
     return { ideale, ordini: ordini(versamento, ideale, minimo) };
   }
 
-  const API = { mi, ms, prezzo, ultimoMese, dividi, ordini, irr, simula, questoMese };
+  const API = { mi, ms, prezzo, ultimoMese, dividi, ordini, irr, simula, questoMese, profilo };
   if (typeof module !== 'undefined') module.exports = API; else root.Motore = API;
 })(this);

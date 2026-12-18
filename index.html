@@ -4,168 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAC sotto controllo</title>
-<meta name="description" content="Scegli i tuoi ETF e i pesi: la pagina ti dice quanto comprare di ognuno questo mese, in euro, per tornare in equilibrio senza vendere, e quante tasse eviti rispetto a ribilanciare vendendo. Prezzi in euro di Borsa Italiana, aggiornati ogni giorno.">
+<meta name="description" content="Scegli quanto rischio vuoi, dì quanto investi ogni mese e la pagina ti dice, in euro e in parole semplici, quanto comprare di ogni ETF. Pensata per chi inizia. Prezzi in euro di Borsa Italiana aggiornati ogni giorno.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5f6360,#a3a8a5);--line:light-dark(#e2e4e3,#2a2c2a);--mint:#b8f5d0;--minti:light-dark(#0b0b0b,#b8f5d0);--warn:#ff5a36;--card:light-dark(#f5f6f5,#161716)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5b5f5c,#a7aca9);--line:light-dark(#e2e4e3,#2a2c2a);--mint:#b8f5d0;--minti:light-dark(#0b0b0b,#b8f5d0);--warn:#ff5a36;--card:light-dark(#f5f6f5,#161716);--az:light-dark(#0b0b0b,#f2f2f2);--ob:#3fb87a;--oro:#e2b23c;--liq:light-dark(#b9bdbb,#5d615f)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.mute{color:var(--mute)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4.2vw,40px);margin-bottom:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.mute{color:var(--mute)}.small{font-size:15px}.num{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+.step{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:18px;background:var(--ink);color:var(--bg);font:700 18px "Space Grotesk",Inter,sans-serif;margin-right:10px;vertical-align:4px}
 button,input,select{font:inherit;color:inherit}
-input,select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font-size:16px}
-button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
-button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:17px}
+button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-top:16px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--card)}
+.mix i{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{padding:20px 0}
-header .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
-.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:20px}
+.top{background:var(--mint);color:#0b0b0b;padding:40px 0 34px}
+.top h1{font-size:clamp(36px,6vw,60px);max-width:16ch}
+.top p{font-size:19px;max-width:58ch;margin:14px 0 0}
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.how3 div{background:#ffffffb0;border-radius:14px;padding:14px 16px;font-size:16px}
+.how3 b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:19px}
+@media(max-width:700px){.how3{grid-template-columns:1fr}}
 </style>
-<header><div class="wrap"><div class="brand">PAC sotto controllo</div><div class="mute small">Il ribilanciatore per chi investe ogni mese in ETF dall'Italia · prezzi in euro di Borsa Italiana</div></div></header>
+<div class="top"><div class="wrap">
+  <div class="small" style="font-weight:600">PAC sotto controllo</div>
+  <h1>Ogni mese, quanto comprare di ogni ETF</h1>
+  <p>Per chi investe un po' ogni mese e vuole sapere cosa fare, senza perdersi tra grafici e termini tecnici. Tre passi, poi leggi il risultato.</p>
+  <div class="how3"><div><b>1. Scegli il rischio</b>Da 1 (prudente) a 5 (coraggioso).</div><div><b>2. Dì quanto investi</b>La prima volta e ogni mese.</div><div><b>3. Leggi cosa comprare</b>Gli importi in euro, ETF per ETF.</div></div>
+</div></div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-top:0;padding:0}
-.hero .l{background:var(--mint);color:#0b0b0b;padding:44px clamp(20px,4vw,52px);display:flex;flex-direction:column;gap:18px}
-.hero .r{padding:44px clamp(20px,4vw,52px);display:flex;flex-direction:column;gap:18px}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.kick{font-size:15px;font-weight:600}
-.buy{display:grid;gap:4px}
-.buy .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:10px 0;border-bottom:1px solid #0b0b0b22}
-.buy .n{font-weight:600}.buy .t{font-size:13px;opacity:.7}
-.buy .v{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:30px;text-align:right}
-.buy .row.zero{opacity:.45}.buy .row.zero .v{font-size:22px}
-.why{font-size:15px}
-.presets{display:flex;flex-wrap:wrap;gap:8px}
-.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab{width:100%;border-collapse:collapse}
-.tab td,.tab th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-.tab th{color:var(--mute);font-weight:500;font-size:13px}
-.tab input{width:100%;max-width:120px;text-align:right}
-.tab .x{min-height:36px;width:36px;padding:0;border-radius:18px}
-.sum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
-.sum .bad{color:var(--warn);font-weight:600}
-.add{display:flex;gap:8px;flex-wrap:wrap}.add select{flex:1 1 240px}
-.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.fields label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.fields input{width:100%}
-@media(max-width:900px){.hero{grid-template-columns:1fr}}
-@media(max-width:560px){.fields{grid-template-columns:1fr 1fr}.fields label:last-child{grid-column:1/-1}.tab .isin{display:none}}
-</style>
-<section class="hero">
-  <div class="l">
-    <div class="kick" id="b-kick">Questo mese compra</div>
-    <h1 id="b-title">Ecco come dividere il versamento</h1>
-    <div class="buy" id="buy"></div>
-    <div class="why" id="why"></div>
-  </div>
-  <div class="r">
-    <div>
-      <div class="kick">1 · Parti da un esempio o costruisci il tuo</div>
-      <div class="presets" id="presets" role="group" aria-label="Esempi di portafoglio" style="margin-top:10px"></div>
-    </div>
-    <div>
-      <div class="kick">2 · ETF, pesi obiettivo e quanto hai già</div>
-      <div class="scroll"><table class="tab"><thead><tr><th>ETF</th><th class="isin">ISIN</th><th>Peso %</th><th>Hai già €</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-      <div class="sum" style="margin-top:10px"><span id="sum"></span><button type="button" id="norm" hidden>Porta a 100%</button></div>
-      <div class="add" style="margin-top:10px"><select id="addsel" aria-label="Aggiungi un ETF"></select><button type="button" id="addbtn">Aggiungi</button></div>
-    </div>
-    <div>
-      <div class="kick">3 · I tuoi versamenti</div>
-      <div class="fields" style="margin-top:10px">
-        <label>Primo versamento €<input id="primo" inputmode="decimal"></label>
-        <label>Ogni mese €<input id="mensile" inputmode="decimal"></label>
-        <label>Ordine minimo del broker €<input id="minimo" inputmode="decimal"></label>
-      </div>
-      <p class="small mute" style="margin:10px 0 0">I tuoi numeri restano su questo dispositivo: la pagina non li invia a nessuno.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.bars{display:grid;gap:16px;margin-top:20px}
-.bar .top{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
-.bar .track{position:relative;height:14px;background:var(--card);border-radius:7px;margin-top:6px}
-.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:7px}
-.bar .tgt{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--warn);border-radius:2px}
-.bar.off .fill{background:var(--warn)}
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:14px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-</style>
-<section id="pesi-s" hidden><div class="wrap">
-  <h2 id="p-title">Il tuo portafoglio oggi</h2>
-  <p class="mute" id="p-sub"></p>
-  <div class="bars" id="bars"></div>
-  <div class="legend"><span><i style="background:var(--ink)"></i>Peso attuale</span><span><i style="background:var(--warn)"></i>Peso obiettivo</span></div>
-</div></section>
-
-<style>
-.simhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.simhead label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.tax{margin:26px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;background:var(--mint);color:#0b0b0b;border-radius:16px;padding:24px clamp(18px,3vw,32px)}
-.tax .big{font-size:clamp(40px,7vw,72px)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.col{background:var(--card);border-radius:14px;padding:18px}
-.col.a{outline:2px solid var(--minti)}
-.col h3{font-size:19px;margin-bottom:4px}
-.col dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:14px 0 0;font-size:14px}
-.col dt{color:var(--mute)}.col dd{margin:0;text-align:right;font-weight:600}
-.col dd.k{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#chart{width:100%;height:320px;display:block}
-@media(max-width:820px){.cols{grid-template-columns:1fr}.tax{grid-template-columns:1fr}}
+.prof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.pc{display:flex;flex-direction:column;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);cursor:pointer}
+.pc[aria-pressed=true]{border-color:var(--ink);background:var(--card);color:var(--ink)}
+.pc .dots{letter-spacing:2px;font-size:15px}
+.pc h3{font-size:20px}
+.pc .d{font-size:15px;color:var(--mute)}
+.pc dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin:0;font-size:14px}
+.pc dt{color:var(--mute)}.pc dd{margin:0;font-weight:600;text-align:right}
+.alt{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ed .tab{width:100%;border-collapse:collapse}
+.ed td,.ed th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.ed th{color:var(--mute);font-weight:500;font-size:14px}
+.ed input{width:90px;text-align:right}
+.ed .x{min-height:36px;width:36px;padding:0;border-radius:18px}
+.bad{color:var(--warn);font-weight:600}
+@media(max-width:1000px){.prof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.prof{grid-template-columns:1fr}}
 </style>
 <section><div class="wrap">
-  <div class="simhead">
-    <div><h2>Cosa sarebbe successo con il tuo piano</h2><p class="mute" id="s-sub" style="margin:0"></p></div>
-    <label>Dall'anno<select id="anno"></select></label>
-  </div>
-  <div class="tax" id="tax"></div>
-  <div class="cols" id="cols"></div>
-  <div class="chips" id="chips" role="group" aria-label="ETF da mostrare nel grafico"></div>
-  <svg id="chart" role="img" aria-label="Peso dell'ETF scelto nel tempo, prima di ogni versamento"></svg>
-  <div class="legend"><span><i style="background:var(--minti)"></i>Versamento a chi è sotto peso</span><span><i style="background:var(--mute)"></i>Divisione fissa</span><span><i style="background:var(--warn);opacity:.35"></i>Peso obiettivo ± 5 punti</span></div>
+  <h2><span class="step">1</span>Quanto rischio vuoi correre?</h2>
+  <p class="mute" style="max-width:70ch">Più rischio vuol dire che il valore sale di più nel lungo periodo, ma scende di più quando la Borsa va male. I numeri sotto ogni profilo sono quello che è successo davvero dal 2015, misurato mese per mese: nei singoli giorni i cali possono essere stati più forti.</p>
+  <div class="prof" id="prof" role="group" aria-label="Profili di rischio"></div>
+  <div class="alt" id="alt"></div>
+  <details class="ed" id="ed"><summary>Voglio scegliere io gli ETF e i pesi</summary>
+    <p class="small mute" style="margin-top:0">Il "peso" è la fetta del tuo investimento che vuoi mettere in ogni ETF. I pesi devono sommare 100%.</p>
+    <div class="scroll"><table class="tab"><thead><tr><th>ETF</th><th>Peso %</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="sum" style="margin:10px 0"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><select id="addsel" aria-label="Aggiungi un ETF" style="flex:1 1 240px"></select><button type="button" id="addbtn">Aggiungi</button><button type="button" id="norm" hidden>Porta il totale a 100%</button></div>
+  </details>
 </div></section>
 
 <style>
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px;margin-top:20px}
+.f2 label,.lab{display:grid;gap:6px;font-weight:600;font-size:16px}
+.f2 span,.lab span{font-weight:400;font-size:14px;color:var(--mute)}
+.f2 input{width:100%}
+.yn{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.have{display:grid;gap:10px;margin-top:18px;max-width:640px}
+.have label{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;font-size:16px}
+.have small{display:block;color:var(--mute);font-size:13px}
+.have input{width:100%;text-align:right}
+@media(max-width:520px){.f2{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+  <h2><span class="step">2</span>Quanto investi?</h2>
+  <div class="f2">
+    <label for="primo">La prima volta<span>Quanto metti il primo mese</span><input id="primo" inputmode="decimal"></label>
+    <label for="mensile">Ogni mese<span>Quanto aggiungi dal secondo mese in poi</span><input id="mensile" inputmode="decimal"></label>
+  </div>
+  <h2 style="margin-top:42px"><span class="step">3</span>Hai già comprato qualcosa?</h2>
+  <p class="mute" style="max-width:70ch;margin:0">Se hai già degli ETF, la pagina ne tiene conto e manda i soldi nuovi dove servono di più.</p>
+  <div class="yn" role="group" aria-label="Hai già comprato?"><button type="button" id="no" aria-pressed="true">No, inizio adesso</button><button type="button" id="si" aria-pressed="false">Sì, ho già degli ETF</button></div>
+  <div class="have" id="have" hidden></div>
+  <details><summary>Opzioni: ordine minimo del broker</summary>
+    <label class="lab" for="minimo" style="max-width:340px;margin-bottom:16px">Ordine minimo €<span>Se un ETF dovrebbe ricevere meno di questo importo, quel mese salta e recupera dopo.</span><input id="minimo" inputmode="decimal"></label>
+  </details>
+  <p class="small mute" style="margin-top:16px">I tuoi numeri restano su questo dispositivo: la pagina non li invia a nessuno.</p>
+</div></section>
+
+<style>
+.res{background:var(--mint);color:#0b0b0b;border-top:0}
+.res h2{font-size:clamp(32px,5vw,50px)}
+.buy{display:grid;margin-top:20px;max-width:860px}
+.buy .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:14px 0;border-bottom:1px solid #0b0b0b26}
+.buy .n{font-weight:600;font-size:18px}.buy .t{font-size:14px;opacity:.75}
+.buy .why{font-size:15px;margin-top:2px}
+.buy .v{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:34px;text-align:right}
+.buy .row.zero{opacity:.55}.buy .row.zero .v{font-size:24px}
+.todo{margin-top:22px;max-width:860px;background:#ffffffb0;border-radius:14px;padding:16px 18px;font-size:16px}
+.todo ol{margin:6px 0 0;padding-left:22px}
+</style>
+<section class="res"><div class="wrap">
+  <div style="font-weight:600" id="r-kick">Il risultato</div>
+  <h2 id="r-title">Questo mese compra</h2>
+  <div class="buy" id="buy"></div>
+  <div class="todo"><b>Come farlo nella pratica</b><ol><li>Apri l'app del tuo broker.</li><li>Cerca ogni ETF con il suo codice ISIN (quello sotto il nome): è il modo più sicuro per non sbagliare prodotto.</li><li>Compra per l'importo indicato. Se il broker non permette frazioni di quota, compra il numero di quote che si avvicina di più.</li><li>Il mese prossimo torna qui, al passo 3 scrivi quanto vale ogni ETF e ripeti.</li></ol></div>
+</div></section>
+
+<style>
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.kp div{background:var(--card);border-radius:14px;padding:18px}
+.kp .big{font-size:clamp(30px,4vw,42px)}
+.kp p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+#chart{width:100%;height:300px;display:block}
+.taxbox{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;border:2px solid var(--ink);border-radius:16px;padding:20px clamp(16px,3vw,28px)}
+.taxbox .big{font-size:clamp(36px,6vw,60px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.col{background:var(--card);border-radius:14px;padding:16px}
+.col h3{font-size:18px;margin-bottom:4px}
+.col dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:12px 0 0;font-size:14px}
+.col dt{color:var(--mute)}.col dd{margin:0;text-align:right;font-weight:600}
+@media(max-width:820px){.kp,.cols{grid-template-columns:1fr}.taxbox{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+  <h2>E se avessi iniziato qualche anno fa?</h2>
+  <p class="mute" id="s-sub" style="max-width:72ch"></p>
+  <label class="small" style="display:inline-grid;gap:4px;margin-top:6px">Inizia nel<select id="anno"></select></label>
+  <div class="kp" id="kp"></div>
+  <svg id="chart" role="img" aria-label="Quanto avresti versato e quanto varrebbe il portafoglio, mese per mese"></svg>
+  <div class="keys"><span><i style="background:var(--minti)"></i>Valore del portafoglio</span><span><i style="background:var(--liq)"></i>Soldi che hai versato</span></div>
+  <div class="taxbox" id="tax"></div>
+  <details><summary>Per i più esperti: tre modi di dividere i versamenti a confronto</summary>
+    <p class="small mute" style="margin-top:0">"Scostamento massimo" vuol dire quanto un ETF si è allontanato, al massimo, dalla sua fetta obiettivo.</p>
+    <div class="cols" id="cols"></div>
+  </details>
+</div></section>
+
+<style>
+.etfs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.etf{background:var(--card);border-radius:14px;padding:16px 18px}
+.etf .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.etf b{font-size:18px}
+.etf p{margin:6px 0 0;font-size:15px}
+.gl dl{margin:0 0 16px;display:grid;gap:10px}
+.gl dt{font-weight:600}.gl dd{margin:0;color:var(--mute)}
 table.list{width:100%;border-collapse:collapse;font-size:15px}
-.list th,.list td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.list th{font-size:13px;color:var(--mute);font-weight:500}
-.list .r{text-align:right}
+.list th,.list td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.list th{font-size:13px;color:var(--mute);font-weight:500}.list .r{text-align:right}
 .pos{color:light-dark(#0a7d3e,#b8f5d0)}.neg{color:var(--warn)}
+@media(max-width:760px){.etfs{grid-template-columns:1fr}}
 @media(max-width:640px){.list{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <section><div class="wrap">
-  <h2>Gli ETF che puoi scegliere</h2>
-  <p class="mute" id="l-sub">Prezzi in euro, aggiornati ogni giorno di Borsa da un robot su GitHub Actions.</p>
-  <table class="list stack"><thead><tr><th>ETF</th><th>ISIN</th><th>Tipo</th><th class="r">Tasse sul guadagno</th><th class="r">1 mese</th><th class="r">1 anno</th><th class="r">5 anni</th></tr></thead><tbody id="list"></tbody></table>
+  <h2>Cosa c'è dentro, spiegato semplice</h2>
+  <p class="mute" style="max-width:70ch;margin:0">Ogni ETF è un cesto che contiene tanti investimenti insieme. Comprandone una quota compri un pezzetto di tutto quello che c'è dentro.</p>
+  <div class="etfs" id="etfs"></div>
+  <details class="gl"><summary>Le parole difficili, spiegate</summary><dl>
+    <dt>ETF</dt><dd>Un fondo che si compra in Borsa come un'azione e contiene centinaia di titoli insieme. Costa poco e ti fa diversificare con pochi euro.</dd>
+    <dt>PAC (piano di accumulo)</dt><dd>Investire una cifra fissa ogni mese, invece di tutto in una volta. Compri sia quando i prezzi sono alti sia quando sono bassi.</dd>
+    <dt>Peso</dt><dd>La fetta del tuo investimento che vuoi in un certo ETF. Esempio: peso 40% su 100 € vuol dire 40 €.</dd>
+    <dt>Ribilanciare</dt><dd>Riportare le fette alle percentuali che avevi deciso. Qui lo fai senza vendere: metti più soldi nuovi su quello che è rimasto indietro.</dd>
+    <dt>Azioni</dt><dd>Pezzi di aziende. Nel lungo periodo crescono di più, ma possono scendere molto in poco tempo.</dd>
+    <dt>Obbligazioni e titoli di Stato</dt><dd>Prestiti a Stati o aziende, che ti pagano un interesse. Oscillano meno delle azioni.</dd>
+    <dt>Oro</dt><dd>Non paga interessi, ma spesso tiene valore quando le Borse vanno male.</dd>
+    <dt>Liquidità</dt><dd>Un ETF che si comporta quasi come un conto deposito: rende poco ma non oscilla.</dd>
+    <dt>ISIN</dt><dd>Il codice unico di ogni ETF (12 caratteri). Cercalo nell'app del broker per essere sicuro di comprare quello giusto.</dd>
+    <dt>Accumulazione (Acc)</dt><dd>L'ETF reinveste da solo dividendi e interessi: è l'interesse composto, senza fare niente.</dd>
+    <dt>Tasse</dt><dd>In Italia paghi il 26% sul guadagno quando vendi (12,5% per gli ETF di titoli di Stato). Finché non vendi, non paghi.</dd>
+  </dl></details>
+  <details><summary>Tutti gli ETF disponibili, con i prezzi</summary>
+    <p class="small mute" id="l-sub" style="margin-top:0"></p>
+    <table class="list stack"><thead><tr><th>ETF</th><th>ISIN</th><th>Tipo</th><th class="r">1 mese</th><th class="r">1 anno</th><th class="r">5 anni</th></tr></thead><tbody id="list"></tbody></table>
+  </details>
 </div></section>
 
-<style>
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.how h3{font-size:20px;margin:18px 0 6px}
-footer{padding:26px 0 48px;font-size:14px}
-@media(max-width:820px){.how{grid-template-columns:1fr}}
-</style>
-<section><div class="wrap">
-  <h2>Come funziona</h2>
-  <div class="how">
-    <div><h3>Compra, non vendere</h3><p class="mute">Ogni mese il versamento va soprattutto agli ETF rimasti sotto il loro peso. Così il portafoglio torna in equilibrio senza vendite, quindi senza tasse e senza commissioni in più.</p></div>
-    <div><h3>Ordini veri, in euro</h3><p class="mute">Gli importi sono arrotondati all'euro e nessun ordine scende sotto il minimo del tuo broker: se un ETF dovrebbe ricevere troppo poco, salta il mese e recupera il successivo.</p></div>
-    <div><h3>Tasse all'italiana</h3><p class="mute">La simulazione applica il 26% sui guadagni di azioni, oro ed ETF misti e il 12,5% sugli ETF di titoli di Stato. È una stima semplificata: non tiene conto delle minusvalenze né del bollo.</p></div>
-  </div>
-</div></section>
-<footer><div class="wrap mute" id="foot">Progetto di Andrea Miglioranza. Strumento dimostrativo: non è una consulenza finanziaria e i rendimenti passati non garantiscono quelli futuri.</div></footer>
+<footer style="padding:26px 0 48px;font-size:14px"><div class="wrap mute" id="foot">Progetto di Andrea Miglioranza. Strumento a scopo educativo: non è una consulenza finanziaria. I risultati passati non garantiscono quelli futuri e ogni investimento può perdere valore.</div></footer>
 
 <script src="motore.js"></script>
 <script>
@@ -173,124 +203,141 @@ footer{padding:26px 0 48px;font-size:14px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const mese=m=>{const[y,n]=m.split('-');return MESI[+n-1]+' '+y};
 const giorno=d=>{const[y,m,g]=d.split('-');return (+g)+' '+MESI[+m-1]+' '+y};
 const nf=(x,d=0)=>x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
-const eur=x=>nf(x,Number.isInteger(Math.round(x*100)/100)||Math.abs(x)>=100?0:2)+' €';
-const pc=(x,d=1)=>x==null?'—':nf(x,d)+'%';
-const sg=(x,d=1)=>x==null?'—':(x>0?'+':'')+pc(x,d);
+const eur=x=>nf(x,Math.abs(x)<100&&!Number.isInteger(Math.round(x*100)/100)?2:0)+' €';
+const pc=(x,d=0)=>x==null?'—':nf(x,d)+'%';
+const il=x=>{const n=Math.round(x);return (n===0?'lo ':[1,8,11,18].includes(n)||(n>=80&&n<90)?"l'":'il ')+pc(x)};
+const sg=(x,d=1)=>x==null?'—':(x>0?'+':x<0?'−':'')+nf(Math.abs(x),d)+'%';
 const num=v=>{let s=String(v).trim().replace(/\s|€/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const x=parseFloat(s);return isFinite(x)&&x>=0?x:0};
 
-const PRESET=[
-  {nome:"Il piano di Andrea",pesi:{csndx:40,xgle:15,em13:15,sgld:20,smea:10}},
-  {nome:"Mondo + obbligazioni 80/20",pesi:{swda:80,xgle:20}},
-  {nome:"Classico 60/40",pesi:{swda:60,xgle:40}},
-  {nome:"Portafoglio permanente",pesi:{csspx:25,xgle:25,xeon:25,phau:25}},
-  {nome:"Mondo, emergenti e oro",pesi:{swda:70,eimi:10,phau:20}},
+const PROFILI=[
+  {id:'p1',nome:'Defensive',r:1,frase:'Proteggere i risparmi, crescere poco.',anni:2,pesi:{xeon:30,em13:30,xgle:15,swda:15,phau:10}},
+  {id:'p2',nome:'Slow and Steady',r:2,frase:'Un po\' di crescita, oscillazioni piccole.',anni:4,pesi:{swda:30,xgle:25,em13:20,ibci:10,phau:15}},
+  {id:'p3',nome:'Balanced Bundle',r:3,frase:'Metà azioni, metà protezione.',anni:6,pesi:{swda:50,xgle:20,em13:10,phau:15,eimi:5}},
+  {id:'p4',nome:'Bold Stack',r:4,frase:'Soprattutto azioni, con un paracadute.',anni:8,pesi:{swda:55,csndx:10,eimi:10,xgle:15,phau:10}},
+  {id:'p5',nome:'Aggressive Growth',r:5,frase:'Solo azioni: massima crescita, cali forti.',anni:10,pesi:{swda:55,csndx:30,eimi:15}},
 ];
-let ETF={},LISTA=[],S,sel=null;
-const DEF={preset:0,righe:Object.entries(PRESET[0].pesi).map(([id,peso])=>({id,peso,ho:0})),primo:100,mensile:50,minimo:1,anno:'2015'};
-try{S=JSON.parse(localStorage.getItem('pac_strumento_v1'))}catch(e){}
-if(!S||!Array.isArray(S.righe))S=structuredClone(DEF);
-const salva=()=>{try{localStorage.setItem('pac_strumento_v1',JSON.stringify(S))}catch(e){}};
+const ALTRI=[{id:'andrea',nome:'Il piano di Andrea',pesi:{csndx:40,xgle:15,em13:15,sgld:20,smea:10}}];
+const FACILE={vwce:'Azioni di grandi aziende di tutto il mondo, Paesi emergenti compresi.',swda:'Azioni di grandi aziende dei Paesi sviluppati di tutto il mondo: USA, Europa, Giappone e altri.',xdwd:'Azioni di grandi aziende dei Paesi sviluppati di tutto il mondo.',ssac:'Azioni di aziende di tutto il mondo, Paesi emergenti compresi.',csspx:'Le 500 più grandi aziende americane.',vuaa:'Le 500 più grandi aziende americane.',csndx:'100 grandi aziende americane del Nasdaq, soprattutto tecnologiche.',eqac:'100 grandi aziende americane del Nasdaq, soprattutto tecnologiche.',xdwt:'Aziende tecnologiche di tutto il mondo.',smea:'Grandi aziende europee.',csmib:'Le 40 principali aziende della Borsa italiana.',eimi:'Aziende dei Paesi emergenti, come Cina, India e Taiwan.',iusn:'Piccole aziende dei Paesi sviluppati.',xgle:'Prestiti agli Stati dell\'eurozona (titoli di Stato) con scadenze da 1 a 30 anni.',em13:'Titoli di Stato dell\'eurozona che scadono entro 1-3 anni: oscillano pochissimo.',ibci:'Titoli di Stato europei che si rivalutano con l\'inflazione.',aggh:'Obbligazioni di Stati e aziende di tutto il mondo, protette dal cambio.',sgld:'Oro fisico custodito in caveau.',phau:'Oro fisico custodito in caveau.',xeon:'Liquidità: rende circa il tasso della BCE e quasi non oscilla.'};
+const GRUPPI=[['Azioni','--az'],['Obbligazioni','--ob'],['Oro','--oro'],['Liquidità','--liq']];
+let ETF={},LISTA=[],S,STAT={},SIM=null;
+const gruppo=e=>e.cat.startsWith('Azioni')?'Azioni':e.cat;
+const DEF={scelta:'p3',righe:null,primo:100,mensile:50,minimo:1,gia:false,ho:{},anno:'2015'};
+try{S=JSON.parse(localStorage.getItem('pac_facile_v1'))}catch(e){}
+if(!S||typeof S!=='object')S=structuredClone(DEF);
+const salva=()=>{try{localStorage.setItem('pac_facile_v1',JSON.stringify(S))}catch(e){}};
+const tutte=()=>PROFILI.concat(ALTRI);
+const righe=()=>S.righe||Object.entries((tutte().find(p=>p.id===S.scelta)||PROFILI[2]).pesi).map(([id,peso])=>({id,peso}));
 
-function righeHTML(){
-  $('rows').innerHTML=S.righe.map((r,i)=>{const e=ETF[r.id];return `<tr><td><b>${esc(e.ticker)}</b><br><span class="mute small">${esc(e.nome)}</span></td><td class="isin num small">${esc(e.isin)}</td><td><input data-i="${i}" data-k="peso" inputmode="decimal" aria-label="Peso ${esc(e.ticker)}" value="${nf(r.peso,r.peso%1?1:0)}"></td><td><input data-i="${i}" data-k="ho" inputmode="decimal" placeholder="0" aria-label="Già investito in ${esc(e.ticker)}" value="${r.ho?nf(r.ho,r.ho%1?2:0):''}"></td><td><button type="button" class="x" data-del="${i}" aria-label="Togli ${esc(e.ticker)}">×</button></td></tr>`}).join('');
-  const usati=new Set(S.righe.map(r=>r.id)),cats=[...new Set(LISTA.map(e=>e.cat))];
-  $('addsel').innerHTML='<option value="">Aggiungi un ETF…</option>'+cats.map(c=>`<optgroup label="${esc(c)}">${LISTA.filter(e=>e.cat===c&&!usati.has(e.id)).map(e=>`<option value="${e.id}">${esc(e.ticker)} · ${esc(e.nome)}</option>`).join('')}</optgroup>`).join('');
-  $('presets').innerHTML=PRESET.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${S.preset===i}">${esc(p.nome)}</button>`).join('');
-  $('primo').value=nf(S.primo);$('mensile').value=nf(S.mensile);$('minimo').value=nf(S.minimo);
+function mixHTML(pesi){
+  const g=Object.fromEntries(GRUPPI.map(([n])=>[n,0]));
+  Object.entries(pesi).forEach(([id,w])=>{if(ETF[id])g[gruppo(ETF[id])]+=w});
+  return `<div class="mix" aria-hidden="true">${GRUPPI.map(([n,c])=>g[n]?`<i style="width:${g[n]}%;background:var(${c})"></i>`:'').join('')}</div><div class="keys">${GRUPPI.filter(([n])=>g[n]).map(([n,c])=>`<span><i style="background:var(${c})"></i>${n} ${pc(g[n])}</span>`).join('')}</div>`;
 }
+
+function profiliHTML(){
+  $('prof').innerHTML=PROFILI.map(p=>{const s=STAT[p.id];return `<button type="button" class="pc" data-s="${p.id}" aria-pressed="${S.scelta===p.id&&!S.righe}"><span class="dots" aria-label="Rischio ${p.r} su 5">${'●'.repeat(p.r)}${'○'.repeat(5-p.r)} <span class="mute">${p.r}/5</span></span><h3>${p.nome}</h3><span class="d">${p.frase}</span>${mixHTML(p.pesi)}<dl><dt>In media all'anno</dt><dd>${sg(s.rendimento)}</dd><dt>Momento peggiore</dt><dd>${sg(s.calo)}</dd><dt>Tienili almeno</dt><dd>${p.anni} anni</dd></dl></button>`}).join('');
+  $('alt').innerHTML=ALTRI.map(p=>`<button type="button" data-s="${p.id}" aria-pressed="${S.scelta===p.id&&!S.righe}">Oppure: ${esc(p.nome)}</button>`).join('')+(S.righe?'<button type="button" aria-pressed="true" disabled>Il tuo portafoglio personalizzato</button>':'');
+}
+
+function editorHTML(){
+  const R=righe();
+  $('rows').innerHTML=R.map((r,i)=>{const e=ETF[r.id];return `<tr><td><b>${esc(e.ticker)}</b> <span class="mute small">${esc(e.nome)}</span></td><td><input data-i="${i}" inputmode="decimal" aria-label="Peso ${esc(e.ticker)}" value="${nf(r.peso,r.peso%1?1:0)}"></td><td><button type="button" class="x" data-del="${i}" aria-label="Togli ${esc(e.ticker)}">×</button></td></tr>`}).join('');
+  const usati=new Set(R.map(r=>r.id)),cats=[...new Set(LISTA.map(e=>e.cat))];
+  $('addsel').innerHTML='<option value="">Aggiungi un ETF…</option>'+cats.map(c=>`<optgroup label="${esc(c)}">${LISTA.filter(e=>e.cat===c&&!usati.has(e.id)).map(e=>`<option value="${e.id}">${esc(e.ticker)} · ${esc(e.nome)}</option>`).join('')}</optgroup>`).join('');
+}
+
+function haveHTML(){
+  $('have').hidden=!S.gia;
+  $('no').setAttribute('aria-pressed',String(!S.gia));$('si').setAttribute('aria-pressed',String(!!S.gia));
+  if(!S.gia)return;
+  $('have').innerHTML='<p class="small mute" style="margin:0">Scrivi quanto vale oggi ogni ETF nel tuo conto (lo trovi nell\'app del broker). Se non ce l\'hai, lascia vuoto.</p>'+righe().map(r=>{const e=ETF[r.id],v=S.ho[r.id]||0;return `<label>${esc(e.ticker)} · ${esc(e.nome)}<small>ISIN ${esc(e.isin)}</small><input data-h="${r.id}" inputmode="decimal" placeholder="0 €" value="${v?nf(v,v%1?2:0):''}" aria-label="Valore oggi di ${esc(e.ticker)} in euro"></label>`}).join('');
+}
+
+function tutto(){profiliHTML();editorHTML();haveHTML();$('primo').value=nf(S.primo);$('mensile').value=nf(S.mensile);$('minimo').value=nf(S.minimo);calcola()}
 
 function calcola(){
-  const tot=S.righe.reduce((a,r)=>a+r.peso,0),ok=Math.abs(tot-100)<0.05&&S.righe.length>0;
-  $('sum').innerHTML=ok?`Totale pesi: 100% ✓`:`<span class="bad">Totale pesi: ${nf(tot,1)}%: deve fare 100%</span>`;
-  $('norm').hidden=ok||tot===0;
-  if(!ok){$('buy').innerHTML='';$('why').textContent='Sistema i pesi perché sommino a 100%.';$('b-title').textContent='Pesi da sistemare';return}
-  const pesi=Object.fromEntries(S.righe.map(r=>[r.id,r.peso/100]));
-  const ho=Object.fromEntries(S.righe.map(r=>[r.id,r.ho||0])),giaTot=Object.values(ho).reduce((a,b)=>a+b,0);
+  const R=righe(),tot=R.reduce((a,r)=>a+r.peso,0),ok=Math.abs(tot-100)<0.05&&R.length>0;
+  $('sum').innerHTML=ok?'Totale: 100% ✓':`<span class="bad">Totale: ${nf(tot,1)}%. Deve fare 100%.</span>`;$('norm').hidden=ok||!tot;
+  if(!ok){$('r-title').textContent='Prima sistema i pesi';$('buy').innerHTML='<p>Nel tuo portafoglio personalizzato i pesi devono sommare 100%.</p>';return}
+  const pesi=Object.fromEntries(R.map(r=>[r.id,r.peso/100]));
+  const ho=Object.fromEntries(R.map(r=>[r.id,S.gia?(S.ho[r.id]||0):0])),giaTot=Object.values(ho).reduce((a,b)=>a+b,0);
   const v=giaTot>0?S.mensile:(S.primo||S.mensile);
   const {ordini}=Motore.questoMese(pesi,ho,v,S.minimo||0);
-  const dataP=LISTA.length?LISTA.map(e=>e.data).sort().pop():'';
-  $('b-kick').textContent=(giaTot>0?'Questo mese compra':'Il tuo primo acquisto')+' · '+eur(v);
-  $('b-title').textContent=giaTot>0?'Ecco come dividere il versamento':'Parti esattamente dai pesi obiettivo';
-  const zero=S.righe.filter(r=>!ordini[r.id]);
-  $('buy').innerHTML=S.righe.slice().sort((a,b)=>ordini[b.id]-ordini[a.id]).map(r=>{const e=ETF[r.id],o=ordini[r.id];return `<div class="row${o?'':' zero'}"><div><div class="n">${esc(e.ticker)} · ${esc(e.nome)}</div><div class="t">${esc(e.isin)} · obiettivo ${nf(r.peso,r.peso%1?1:0)}%</div></div><div class="v num">${o?eur(o):'0 €'}</div></div>`}).join('');
-  $('why').textContent=giaTot>0
-    ?`Calcolato con i prezzi del ${giorno(dataP)} e con quanto hai già (${eur(giaTot)}). `+(zero.length?`${zero.map(r=>ETF[r.id].ticker).join(', ')} questo mese non ricev${zero.length>1?'ono':'e'} niente: ${zero.length>1?'sono':'è'} già sopra il peso obiettivo o sotto l'ordine minimo.`:`Ogni ETF riceve qualcosa, di più chi è rimasto indietro.`)
-    :`Scrivi nella colonna "Hai già" quanto vale oggi ogni ETF nel tuo conto: dal mese dopo la pagina ti dirà come dividere ${eur(S.mensile)} per tornare in equilibrio.`;
-  // pesi attuali
-  $('pesi-s').hidden=!(giaTot>0);
-  if(giaTot>0){
-    const off=S.righe.filter(r=>Math.abs(ho[r.id]/giaTot*100-r.peso)>5);
-    $('p-sub').textContent=off.length?`${off.map(r=>ETF[r.id].ticker).join(', ')} oltre 5 punti dal peso obiettivo: il versamento di questo mese li riporta verso l'equilibrio.`:'Tutti gli ETF sono entro 5 punti dal peso obiettivo.';
-    $('bars').innerHTML=S.righe.map(r=>{const w=ho[r.id]/giaTot*100,d=w-r.peso;return `<div class="bar${Math.abs(d)>5?' off':''}"><div class="top"><span><b>${esc(ETF[r.id].ticker)}</b> <span class="mute">${esc(ETF[r.id].nome)}</span></span><span class="num">${pc(w)} <span class="mute">obiettivo ${nf(r.peso,r.peso%1?1:0)}% · ${sg(d)}</span></span></div><div class="track"><div class="fill" style="width:${Math.min(100,w)}%"></div><div class="tgt" style="left:calc(${Math.min(100,r.peso)}% - 1px)"></div></div></div>`}).join('');
-  }
-  simula(pesi);
+  const nome=S.righe?'il tuo portafoglio personalizzato':(tutte().find(p=>p.id===S.scelta)||{}).nome;
+  $('r-kick').textContent=`Il risultato per ${nome}`;
+  $('r-title').textContent=giaTot>0?`Questo mese investi ${eur(v)} così`:`Il tuo primo investimento: ${eur(v)} così`;
+  $('buy').innerHTML=R.slice().sort((a,b)=>ordini[b.id]-ordini[a.id]||b.peso-a.peso).map(r=>{
+    const e=ETF[r.id],o=ordini[r.id],ora=giaTot?ho[r.id]/giaTot*100:null,diff=ora==null?0:ora-r.peso;
+    const why=giaTot===0?`È ${il(r.peso)} del totale, come prevede il profilo.`
+      :o===0?(diff>0?`Oggi è ${il(ora)} del tuo portafoglio, sopra il suo ${pc(r.peso)}: questo mese salta.`:`Dovrebbe ricevere meno dell'ordine minimo: recupera il mese prossimo.`)
+      :diff<-1?`Oggi è solo ${il(ora)} del tuo portafoglio invece del ${pc(r.peso)}: riceve di più per recuperare.`
+      :`Oggi è ${il(ora)} del tuo portafoglio, vicino al suo ${pc(r.peso)}.`;
+    return `<div class="row${o?'':' zero'}"><div><div class="n">${esc(e.nome)}</div><div class="t">${esc(e.ticker)} · ISIN ${esc(e.isin)}</div><div class="why">${why}</div></div><div class="v num">${eur(o)}</div></div>`}).join('');
+  $('etfs').innerHTML=R.map(r=>{const e=ETF[r.id];return `<div class="etf"><div class="h"><b>${esc(e.ticker)}</b><span class="num">${pc(r.peso)} del totale</span></div><p>${esc(FACILE[e.id]||e.nome)}</p><p class="small mute">${esc(e.nome)} · ISIN ${esc(e.isin)} · ${esc(gruppo(e))}</p></div>`}).join('');
+  storia(pesi);
 }
 
-let SIM=null;
-function confronto(R){const a=R.s.netto,b=R.v.netto,d=(a-b)/b*100;
-  return Math.abs(d)<2?`Al netto di tutte le tasse, anche quelle da pagare vendendo tutto oggi, i due metodi arrivano quasi allo stesso punto (${eur(Math.round(a))} contro ${eur(Math.round(b))}): il vantaggio è tenere il rischio sotto controllo senza vendere né pagare ogni anno.`
-  :d>0?`E al netto di tutte le tasse, anche quelle da pagare vendendo tutto oggi, ti resterebbero ${eur(Math.round(a-b))} in più (${eur(Math.round(a))} contro ${eur(Math.round(b))}).`
-  :`Al netto di tutte le tasse, però, in questo periodo vendere ogni gennaio avrebbe lasciato ${eur(Math.round(b-a))} in più (${eur(Math.round(b))} contro ${eur(Math.round(a))}): il vantaggio del metodo della pagina è non dover vendere né pagare ogni anno.`}
-function simula(pesi){
+function storia(pesi){
   const opz={inizio:S.anno+'-01',primo:S.primo,mensile:S.mensile};
-  const R={s:Motore.simula(ETF,pesi,opz,'suggerito'),f:Motore.simula(ETF,pesi,opz,'fisso'),v:Motore.simula(ETF,pesi,opz,'vendi')};
-  SIM={R,pesi};
-  const late=S.righe.map(r=>ETF[r.id]).filter(e=>Motore.mi(e.dal)>Motore.mi(opz.inizio)).map(e=>e.ticker);
-  $('s-sub').textContent=`Con i prezzi veri da ${mese(R.s.inizio)} a oggi: ${eur(S.primo)} all'inizio e ${eur(S.mensile)} al mese, ${R.s.mesi} versamenti in tutto.`+(late.length?` Parte da ${mese(R.s.inizio)} perché ${late.join(', ')} non ha dati prima.`:'');
-  $('tax').innerHTML=R.v.tasse>0.5
-    ?`<div class="big num">${eur(Math.round(R.v.tasse))}</div><div><b>di tasse evitate.</b> Ribilanciare ogni gennaio vendendo gli ETF in eccesso avrebbe significato vendere ${eur(Math.round(R.v.venduto))} e pagare queste tasse. Dividendo i versamenti come suggerisce la pagina, le tasse pagate per ribilanciare sono zero. ${confronto(R)}</div>`
-    :`<div class="big num">0 €</div><div><b>di tasse in questo periodo</b>: con questi ETF e queste date, ribilanciare vendendo non avrebbe prodotto guadagni tassabili. Dividendo i versamenti eviti comunque le commissioni di vendita.</div>`;
-  const C=[['s','Versamento a chi è sotto peso','Il metodo della pagina: nessuna vendita'],['f','Divisione fissa','Ogni mese gli stessi pesi, senza correggere'],['v','Divisione fissa + vendite','Ogni gennaio vende il di più per tornare ai pesi']];
-  $('cols').innerHTML=C.map(([k,t,d])=>{const r=R[k];return `<div class="col${k==='s'?' a':''}"><h3>${t}</h3><div class="small mute">${d}</div><dl><dt>Valore oggi</dt><dd class="k num">${eur(Math.round(r.valore))}</dd><dt>Versato</dt><dd class="num">${eur(Math.round(r.versato))}</dd><dt>Rendimento annuo</dt><dd class="num">${sg(r.rendimento)}</dd><dt>Scostamento massimo dai pesi</dt><dd class="num">${pc(r.maxScost)}</dd><dt>Tasse pagate per ribilanciare</dt><dd class="num">${eur(Math.round(r.tasse))}</dd><dt>Netto se vendi tutto oggi</dt><dd class="num">${eur(Math.round(r.netto))}</dd></dl></div>`}).join('');
-  if(!S.righe.some(r=>r.id===sel))sel=S.righe.slice().sort((a,b)=>b.peso-a.peso)[0].id;
-  $('chips').innerHTML=S.righe.map(r=>`<button type="button" data-c="${r.id}" aria-pressed="${r.id===sel}">${esc(ETF[r.id].ticker)}</button>`).join('');
+  const s=Motore.simula(ETF,pesi,opz,'suggerito'),f=Motore.simula(ETF,pesi,opz,'fisso'),v=Motore.simula(ETF,pesi,opz,'vendi');
+  const st=Motore.profilo(ETF,pesi,opz.inizio);
+  SIM=s;
+  const [y,m]=s.inizio.split('-');
+  $('s-sub').textContent=`Simulazione con i prezzi veri: ${eur(S.primo)} a ${MESI[+m-1]} ${y}, poi ${eur(S.mensile)} ogni mese fino a oggi, divisi ogni volta come ti dice questa pagina.`+(s.inizio!==opz.inizio?` Parte da ${MESI[+m-1]} ${y} perché uno degli ETF non ha prezzi prima.`:'');
+  const g=s.valore-s.versato;
+  $('kp').innerHTML=`<div><div class="big num">${eur(Math.round(s.versato))}</div><p>Soldi che avresti messo, in ${s.mesi} mesi.</p></div><div><div class="big num">${eur(Math.round(s.valore))}</div><p>Quanto varrebbero oggi: ${g>=0?'+':'−'}${eur(Math.round(Math.abs(g)))} rispetto a quanto hai messo.</p></div><div><div class="big num">${sg(st.calo)}</div><p>Il momento peggiore: quanto è sceso, al massimo, dal punto più alto. Succede: l'importante è non vendere in quei momenti.</p></div>`;
+  $('tax').innerHTML=v.tasse>0.5
+    ?`<div class="big num">${eur(Math.round(v.tasse))}</div><div><b>di tasse che non avresti pagato.</b> Chi ribilancia vendendo ogni anno ciò che è cresciuto troppo avrebbe venduto ${eur(Math.round(v.venduto))} e pagato queste tasse. Con questa pagina metti i soldi nuovi dove servono, non vendi niente e le tasse per ribilanciare sono zero.</div>`
+    :`<div class="big num">0 €</div><div><b>di tasse per ribilanciare.</b> Con questa pagina metti i soldi nuovi dove servono e non vendi niente.</div>`;
+  const C=[[s,'Come dice la pagina','Soldi nuovi a chi è indietro, nessuna vendita'],[f,'Sempre uguale','Ogni mese le stesse percentuali'],[v,'Sempre uguale + vendite','Ogni gennaio vende il di più']];
+  $('cols').innerHTML=C.map(([r,t,d],i)=>`<div class="col"${i===0?' style="outline:2px solid var(--minti)"':''}><h3>${t}</h3><div class="small mute">${d}</div><dl><dt>Valore oggi</dt><dd class="num">${eur(Math.round(r.valore))}</dd><dt>Rendimento all'anno</dt><dd class="num">${sg(r.rendimento)}</dd><dt>Scostamento massimo</dt><dd class="num">${pc(r.maxScost,1)}</dd><dt>Tasse per ribilanciare</dt><dd class="num">${eur(Math.round(r.tasse))}</dd><dt>Netto se vendi tutto oggi</dt><dd class="num">${eur(Math.round(r.netto))}</dd></dl></div>`).join('');
   draw();
 }
 
 function draw(){
-  if(!SIM)return;
-  const svg=$('chart'),W=svg.clientWidth,H=svg.clientHeight,t=SIM.pesi[sel]*100;
-  const A=SIM.R.s.storia,B=SIM.R.f.storia;
-  if(A.length<2){svg.innerHTML='';return}
-  const vals=[...A,...B].map(h=>h.pesi[sel]).concat([t-6,t+6]);
-  const lo=Math.max(0,Math.floor(Math.min(...vals)/5)*5),hi=Math.min(100,Math.ceil(Math.max(...vals)/5)*5);
-  const L=40,Rm=10,T=10,Bm=28,x=i=>L+i*(W-L-Rm)/(A.length-1),y=v=>T+(hi-v)*(H-T-Bm)/(hi-lo||1);
-  const path=a=>a.map((h,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(h.pesi[sel]).toFixed(1)).join('');
-  const step=(hi-lo)>40?10:5;let g='';
-  for(let v=lo;v<=hi;v+=step)g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}%</text>`;
-  const every=A.length>120?2:1;let yr='';A.forEach((h,i)=>{if(h.mese.endsWith('-01')&&(+h.mese.slice(0,4))%every===0)yr+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${h.mese.slice(0,4)}</text>`});
+  if(!SIM)return;const svg=$('chart'),W=svg.clientWidth,H=svg.clientHeight,A=SIM.serie;
+  if(A.length<2||!W){svg.innerHTML='';return}
+  const hi=Math.max(...A.map(a=>Math.max(a.valore,a.versato)))*1.05,L=64,R=10,T=10,B=28;
+  const x=i=>L+i*(W-L-R)/(A.length-1),y=v=>T+(hi-v)*(H-T-B)/hi;
+  const p=k=>A.map((a,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(a[k]).toFixed(1)).join('');
+  const base=Math.pow(10,Math.floor(Math.log10(hi/4))),step=[1,2,5,10].map(m=>m*base).find(s=>hi/s<=5)||base*10;let g='';
+  for(let v=0;v<=hi;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${nf(v)} €</text>`;
+  const every=A.length>100?2:1;let yr='';A.forEach((a,i)=>{if(a.mese.endsWith('-01')&&(+a.mese.slice(0,4))%every===0)yr+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${a.mese.slice(0,4)}</text>`});
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=g+`<rect x="${L}" width="${W-L-Rm}" y="${y(Math.min(hi,t+5))}" height="${y(Math.max(lo,t-5))-y(Math.min(hi,t+5))}" fill="var(--warn)" opacity=".12"/><line x1="${L}" x2="${W-Rm}" y1="${y(t)}" y2="${y(t)}" stroke="var(--warn)" stroke-dasharray="4 4"/>`+yr+`<path d="${path(B)}" fill="none" stroke="var(--mute)" stroke-width="2"/><path d="${path(A)}" fill="none" stroke="var(--minti)" stroke-width="3"/>`;
+  svg.innerHTML=g+yr+`<path d="${p('valore')}L${x(A.length-1)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--mint)" opacity=".35"/><path d="${p('versato')}" fill="none" stroke="var(--liq)" stroke-width="2.5"/><path d="${p('valore')}" fill="none" stroke="var(--minti)" stroke-width="3"/>`;
 }
 
 function lista(){
   const cl=x=>x==null?'':x>=0?'pos':'neg';
-  $('list').innerHTML=LISTA.map(e=>`<tr><td><b>${esc(e.ticker)}</b><br><span class="small mute">${esc(e.nome)}</span></td><td class="num small">${esc(e.isin)}</td><td>${esc(e.cat)}</td><td class="r num">${nf(e.tassa,e.tassa%1?1:0)}%</td><td class="r num ${cl(e.v1m)}">${sg(e.v1m)}</td><td class="r num ${cl(e.v1a)}">${sg(e.v1a)}</td><td class="r num ${cl(e.v5a)}">${sg(e.v5a)}</td></tr>`).join('');
+  $('list').innerHTML=LISTA.map(e=>`<tr><td><b>${esc(e.ticker)}</b><br><span class="small mute">${esc(FACILE[e.id]||e.nome)}</span></td><td class="num small">${esc(e.isin)}</td><td>${esc(e.cat)}</td><td class="r num ${cl(e.v1m)}">${sg(e.v1m)}</td><td class="r num ${cl(e.v1a)}">${sg(e.v1a)}</td><td class="r num ${cl(e.v5a)}">${sg(e.v5a)}</td></tr>`).join('');
 }
 
-// eventi
-$('presets').addEventListener('click',ev=>{const b=ev.target.closest('[data-p]');if(!b)return;const p=PRESET[+b.dataset.p];const vecchi=Object.fromEntries(S.righe.map(r=>[r.id,r.ho]));S.preset=+b.dataset.p;S.righe=Object.entries(p.pesi).filter(([id])=>ETF[id]).map(([id,peso])=>({id,peso,ho:vecchi[id]||0}));salva();righeHTML();calcola()});
-$('rows').addEventListener('input',ev=>{const t=ev.target;if(!t.dataset.k)return;S.righe[+t.dataset.i][t.dataset.k]=num(t.value);S.preset=-1;salva();[...$('presets').children].forEach(b=>b.setAttribute('aria-pressed','false'));calcola()});
-$('rows').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b)return;S.righe.splice(+b.dataset.del,1);S.preset=-1;salva();righeHTML();calcola()});
-$('addbtn').addEventListener('click',()=>{const id=$('addsel').value;if(!id)return;S.righe.push({id,peso:0,ho:0});S.preset=-1;salva();righeHTML();calcola()});
-$('norm').addEventListener('click',()=>{const t=S.righe.reduce((a,r)=>a+r.peso,0);if(!t)return;S.righe.forEach(r=>r.peso=Math.round(r.peso/t*1000)/10);const d=Math.round((100-S.righe.reduce((a,r)=>a+r.peso,0))*10)/10;S.righe[0].peso=Math.round((S.righe[0].peso+d)*10)/10;salva();righeHTML();calcola()});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;S.scelta=b.dataset.s;S.righe=null;salva();tutto()});
+$('rows').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.i==null)return;if(!S.righe)S.righe=righe();S.righe[+t.dataset.i].peso=num(t.value);salva();profiliHTML();calcola()});
+$('rows').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b)return;if(!S.righe)S.righe=righe();S.righe.splice(+b.dataset.del,1);salva();tutto()});
+$('addbtn').addEventListener('click',()=>{const id=$('addsel').value;if(!id)return;if(!S.righe)S.righe=righe();S.righe.push({id,peso:0});salva();tutto()});
+$('norm').addEventListener('click',()=>{const R=S.righe||righe(),t=R.reduce((a,r)=>a+r.peso,0);if(!t)return;R.forEach(r=>r.peso=Math.round(r.peso/t*1000)/10);R[0].peso=Math.round((R[0].peso+100-R.reduce((a,r)=>a+r.peso,0))*10)/10;S.righe=R;salva();tutto()});
+$('no').addEventListener('click',()=>{S.gia=false;salva();haveHTML();calcola()});
+$('si').addEventListener('click',()=>{S.gia=true;salva();haveHTML();calcola()});
+$('have').addEventListener('input',ev=>{const t=ev.target;if(!t.dataset.h)return;S.ho[t.dataset.h]=num(t.value);salva();calcola()});
 for(const k of ['primo','mensile','minimo'])$(k).addEventListener('input',()=>{S[k]=num($(k).value);salva();calcola()});
 $('anno').addEventListener('change',()=>{S.anno=$('anno').value;salva();calcola()});
-$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;sel=b.dataset.c;[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===sel));draw()});
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 
 fetch('prezzi.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   LISTA=d.etf;ETF=Object.fromEntries(LISTA.map(e=>[e.id,e]));
-  S.righe=S.righe.filter(r=>ETF[r.id]);
+  PROFILI.forEach(p=>{STAT[p.id]=Motore.profilo(ETF,Object.fromEntries(Object.entries(p.pesi).map(([k,w])=>[k,w/100])),'2015-01')});
+  if(S.righe)S.righe=S.righe.filter(r=>ETF[r.id]);
+  if(!tutte().some(p=>p.id===S.scelta))S.scelta='p3';
   const y1=new Date().getFullYear();
   $('anno').innerHTML=Array.from({length:y1-2011},(_,i)=>2011+i).map(y=>`<option${String(y)===S.anno?' selected':''}>${y}</option>`).join('');
-  $('l-sub').textContent=`${LISTA.length} ETF tra i più diffusi in Italia. Prezzi in euro al ${giorno(LISTA.map(e=>e.data).sort().pop())}, aggiornati ogni giorno di Borsa da un robot su GitHub Actions.`;
-  $('foot').textContent=`Prezzi aggiornati ${d.aggiornato}. Progetto di Andrea Miglioranza. Strumento dimostrativo: non è una consulenza finanziaria e i rendimenti passati non garantiscono quelli futuri.`;
-  righeHTML();lista();calcola();
-}).catch(()=>{$('b-title').textContent='Prezzi non disponibili al momento'});
+  const dp=LISTA.map(e=>e.data).sort().pop();
+  $('l-sub').textContent=`${LISTA.length} ETF tra i più diffusi in Italia. Prezzi in euro di Borsa Italiana al ${giorno(dp)}, aggiornati ogni giorno da un robot.`;
+  $('foot').textContent=`Prezzi al ${giorno(dp)}, aggiornati ogni giorno di Borsa. Progetto di Andrea Miglioranza. Strumento a scopo educativo: non è una consulenza finanziaria. I risultati passati non garantiscono quelli futuri e ogni investimento può perdere valore.`;
+  lista();tutto();
+}).catch(()=>{$('r-title').textContent='Prezzi non disponibili al momento: riprova tra poco.'});
 }
 </script>
 </body>
