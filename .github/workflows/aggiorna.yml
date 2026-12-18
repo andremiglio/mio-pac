@@ -1,4 +1,4 @@
-name: Il mio PAC - aggiorna
+name: PAC sotto controllo - prezzi
 
 on:
   workflow_dispatch:
