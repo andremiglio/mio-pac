@@ -169,7 +169,7 @@ function intero(tot,pct){ // divide tot euro in interi che sommano tot (metodo d
 function render(){
   const E=D.etf,P=D.prossimo,R=D.reale,soglia=D.piano.soglia_scostamento;
   // hero sinistra
-  $('h-kick').textContent='Prossimo versamento · '+mese(P.mese);
+  $('h-kick').textContent=(D.stato==='attivo'?'Prossimo versamento · ':'Primo acquisto · ')+mese(P.mese)+(mio?' · '+eur(mio*P.versamento)+(P.versamento>1?` (${P.versamento} versamenti da ${eur(mio)})`:''):'');
   $('h-title').textContent=D.stato==='attivo'?'Come dividere il prossimo versamento':'Il primo acquisto, diviso così';
   const tot=mio?mio*P.versamento:null, ein=tot?intero(tot,P.divisione_pct):null;
   $('h-split').innerHTML=E.map(e=>`<div class="row"><div><div class="n">${esc(e.nome)}</div><div class="t">${esc(e.ticker)} · ${esc(e.isin)}</div></div><div class="v num">${pc(P.divisione_pct[e.id],0)}</div>${ein?`<div class="e num">${eur(ein[e.id])}</div>`:''}</div>`).join('');
