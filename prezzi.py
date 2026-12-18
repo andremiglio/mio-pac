@@ -40,13 +40,11 @@ def yahoo(sim):
 def pulisci(serie):
     """Toglie i prezzi isolati palesemente sbagliati (più del 25% lontani da entrambi i vicini)."""
     giorni = sorted(serie)
-    tolti = 0
-    for i in range(1, len(giorni) - 1):
-        a, b, c = serie[giorni[i - 1]], serie[giorni[i]], serie[giorni[i + 1]]
-        if abs(b / a - 1) > 0.25 and abs(b / c - 1) > 0.25:
-            del serie[giorni[i]]
-            tolti += 1
-    return tolti
+    via = [giorni[i] for i in range(1, len(giorni) - 1)
+           if abs(serie[giorni[i]] / serie[giorni[i - 1]] - 1) > 0.25 and abs(serie[giorni[i]] / serie[giorni[i + 1]] - 1) > 0.25]
+    for g in via:
+        del serie[g]
+    return len(via)
 
 
 def mensili(serie):
