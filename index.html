@@ -28,13 +28,13 @@ button,input{font:inherit}
 header{padding:22px 0}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:18px}
-.me{display:flex;align-items:center;gap:10px;font-size:14px}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:14px}
 .me input{width:96px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}
 .me label{color:var(--mute)}
 </style>
 <header><div class="wrap">
   <div class="brand">Il mio PAC, sotto controllo</div>
-  <div class="me"><label for="mio">Il tuo versamento mensile</label><input id="mio" inputmode="decimal" placeholder="€" aria-describedby="mio-n"><span id="mio-n" class="mute">resta solo su questo dispositivo</span></div>
+  <div class="me"><label for="ini">Primo versamento</label><input id="ini" inputmode="decimal" placeholder="€" aria-describedby="mio-n"><label for="mio">Versamento mensile</label><input id="mio" inputmode="decimal" placeholder="€" aria-describedby="mio-n"><span id="mio-n" class="mute">restano solo su questo dispositivo</span></div>
 </div></header>
 
 <style>
@@ -157,8 +157,12 @@ const giorno=d=>{const[y,m,g]=d.split('-');return (+g)+' '+MESI[+m-1]+' '+y};
 const pc=(x,d=1)=>x==null?'—':x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const sg=(x,d=1)=>x==null?'—':(x>0?'+':'')+pc(x,d);
 const eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(x)||x>=1000?0:2,maximumFractionDigits:Number.isInteger(x)||x>=1000?0:2});
-let D,mio=null,sel='nasdaq';
-try{const v=parseFloat(localStorage.getItem('pac_versamento'));if(v>0){mio=v;$('mio').value=String(v).replace('.',',')}}catch(e){}
+let D,mio=null,ini=null,sel='nasdaq';
+try{const v=parseFloat(localStorage.getItem('pac_versamento'));if(v>0){mio=v;$('mio').value=String(v).replace('.',',')}
+const w=parseFloat(localStorage.getItem('pac_iniziale'));if(w>0){ini=w;$('ini').value=String(w).replace('.',',')}}catch(e){}
+// importo in euro del versamento numero i (0 = il primo)
+const eurV=i=>i===0?(ini??(mio?mio*D.piano.versamento_iniziale:null)):mio;
+const versatoEur=n=>{if(!n||eurV(0)==null||(n>1&&!mio))return null;return eurV(0)+(n-1)*mio};
 
 function intero(tot,pct){ // divide tot euro in interi che sommano tot (metodo dei resti più grandi)
   const ks=Object.keys(pct),raw=ks.map(k=>tot*pct[k]/100),fl=raw.map(Math.floor);let r=Math.round(tot-fl.reduce((a,b)=>a+b,0));
@@ -169,17 +173,18 @@ function intero(tot,pct){ // divide tot euro in interi che sommano tot (metodo d
 function render(){
   const E=D.etf,P=D.prossimo,R=D.reale,soglia=D.piano.soglia_scostamento;
   // hero sinistra
-  $('h-kick').textContent=(D.stato==='attivo'?'Prossimo versamento · ':'Primo acquisto · ')+mese(P.mese)+(mio?' · '+eur(mio*P.versamento)+(P.versamento>1?` (${P.versamento} versamenti da ${eur(mio)})`:''):'');
+  const primo=D.stato!=='attivo', tot=eurV(primo?0:1);
+  $('h-kick').textContent=(primo?'Primo acquisto · ':'Prossimo versamento · ')+mese(P.mese)+(tot?' · '+eur(tot):'');
   $('h-title').textContent=D.stato==='attivo'?'Come dividere il prossimo versamento':'Il primo acquisto, diviso così';
-  const tot=mio?mio*P.versamento:null, ein=tot?intero(tot,P.divisione_pct):null;
+  const ein=tot?intero(tot,P.divisione_pct):null;
   $('h-split').innerHTML=E.map(e=>`<div class="row"><div><div class="n">${esc(e.nome)}</div><div class="t">${esc(e.ticker)} · ${esc(e.isin)}</div></div><div class="v num">${pc(P.divisione_pct[e.id],0)}</div>${ein?`<div class="e num">${eur(ein[e.id])}</div>`:''}</div>`).join('');
   $('h-note').textContent=(D.stato==='attivo'
     ?`Calcolato con i prezzi del ${giorno(P.calcolato_con_prezzi_del)}. Il ${giorno(P.giorno_indicativo)} il piano presume che tu abbia comprato così.`
-    :`Il piano parte il ${giorno(P.giorno_indicativo)}: il primo versamento vale ${P.versamento} mensilità e si divide come i pesi obiettivo.`)+(tot?` Totale: ${eur(tot)}.`:'');
+    :`Il piano parte il ${giorno(P.giorno_indicativo)}: il primo versamento si divide esattamente come i pesi obiettivo.`)+(tot?` Totale: ${eur(tot)}.`:'');
   // hero destra
   if(R){
     const o=R.oggi,k=[['Guadagno sul versato',sg(o.guadagno_pct)],['Rendimento annuo',o.rendimento_annuo_pct==null?'dopo 6 mesi':sg(o.rendimento_annuo_pct)]];
-    if(mio)k.push(['Versato',eur(o.versato*mio)],['Valore oggi',eur(o.valore*mio)]);
+    const ve=versatoEur(R.storia.length);if(ve)k.push(['Versato',eur(ve)],['Valore oggi',eur(o.valore*ve/o.versato)]);
     $('kpis').innerHTML=k.map(([l,v])=>`<div class="kpi"><div class="big num">${v}</div><div class="lab">${l}</div></div>`).join('');
     const fuori=E.filter(e=>Math.abs(o.scostamenti[e.id])>soglia);
     $('r-kick').textContent='Il portafoglio oggi · '+R.storia.length+' versamenti';
@@ -209,8 +214,8 @@ function render(){
   $('etf').innerHTML=E.map(e=>`<tr><td><b>${esc(e.nome)}</b><br><span class="small mute">${esc(e.esteso)}</span></td><td class="num">${esc(e.isin)}</td><td class="r num">${e.peso}%</td><td class="r num ${cl(M[e.id]['1m'])}">${sg(M[e.id]['1m'])}</td><td class="r num ${cl(M[e.id]['1a'])}">${sg(M[e.id]['1a'])}</td><td class="r num ${cl(M[e.id]['5a'])}">${sg(M[e.id]['5a'])}</td></tr>`).join('');
   // storico
   if(R){$('storico-s').hidden=false;
-    $('st-h').innerHTML=`<tr><th>Mese</th>${E.map(e=>`<th class="r">${esc(e.ticker)}</th>`).join('')}${mio?'<th class="r">Versato</th>':''}</tr>`;
-    $('st-b').innerHTML=R.storia.slice().reverse().map(h=>`<tr><td>${mese(h.mese)}</td>${E.map(e=>`<td class="r num">${pc(h.acquisti_pct[e.id],0)}</td>`).join('')}${mio?`<td class="r num">${eur(h.versamento*mio)}</td>`:''}</tr>`).join('');}
+    $('st-h').innerHTML=`<tr><th>Mese</th>${E.map(e=>`<th class="r">${esc(e.ticker)}</th>`).join('')}${versatoEur(R.storia.length)?'<th class="r">Versato</th>':''}</tr>`;
+    $('st-b').innerHTML=R.storia.map((h,i)=>[h,i]).reverse().map(([h,i])=>`<tr><td>${mese(h.mese)}</td>${E.map(e=>`<td class="r num">${pc(h.acquisti_pct[e.id],0)}</td>`).join('')}${versatoEur(R.storia.length)?`<td class="r num">${eur(eurV(i))}</td>`:''}</tr>`).join('');}
   $('foot').textContent=`Prezzi al ${giorno(D.prezzi_al)} · aggiornato ${D.aggiornato}. Progetto di Andrea Miglioranza. Pagina a scopo personale e dimostrativo: non è una consulenza finanziaria. I rendimenti passati non garantiscono quelli futuri.`;
 }
 
@@ -230,6 +235,7 @@ function draw(){
 }
 
 $('chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sel=b.dataset.id;[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===sel));draw()});
+$('ini').addEventListener('input',()=>{const v=parseFloat($('ini').value.replace(',','.'));ini=v>0?v:null;try{ini?localStorage.setItem('pac_iniziale',ini):localStorage.removeItem('pac_iniziale')}catch(e){}if(D)render()});
 $('mio').addEventListener('input',()=>{const v=parseFloat($('mio').value.replace(',','.'));mio=v>0?v:null;try{mio?localStorage.setItem('pac_versamento',mio):localStorage.removeItem('pac_versamento')}catch(e){}if(D)render()});
 const ro=new ResizeObserver(()=>D&&draw());ro.observe($('chart'));
 fetch('dati.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{$('h-title').textContent='Dati non disponibili al momento'});
