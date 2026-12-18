@@ -1,0 +1,22 @@
+[
+  {"id":"vwce","cat":"Azioni mondo","nome":"Vanguard FTSE All-World (Acc)","isin":"IE00BK5BQT80","ticker":"VWCE","yahoo":["VWCE.MI","VWCE.DE"],"tassa":26},
+  {"id":"swda","cat":"Azioni mondo","nome":"iShares Core MSCI World (Acc)","isin":"IE00B4L5Y983","ticker":"SWDA","yahoo":["SWDA.MI","EUNL.DE"],"tassa":26},
+  {"id":"xdwd","cat":"Azioni mondo","nome":"Xtrackers MSCI World 1C","isin":"IE00BJ0KDQ92","ticker":"XDWD","yahoo":["XDWD.MI","XDWD.DE"],"tassa":26},
+  {"id":"ssac","cat":"Azioni mondo","nome":"iShares MSCI ACWI (Acc)","isin":"IE00B6R52259","ticker":"SSAC","yahoo":["SSAC.MI","IUSQ.DE"],"tassa":26},
+  {"id":"csspx","cat":"Azioni USA","nome":"iShares Core S&P 500 (Acc)","isin":"IE00B5BMR087","ticker":"CSSPX","yahoo":["CSSPX.MI","SXR8.DE"],"tassa":26},
+  {"id":"vuaa","cat":"Azioni USA","nome":"Vanguard S&P 500 (Acc)","isin":"IE00BFMXXD54","ticker":"VUAA","yahoo":["VUAA.MI","VUAA.DE"],"tassa":26},
+  {"id":"csndx","cat":"Azioni USA","nome":"iShares Nasdaq 100 (Acc)","isin":"IE00B53SZB19","ticker":"CSNDX","yahoo":["CSNDX.MI","SXRV.DE"],"tassa":26},
+  {"id":"eqac","cat":"Azioni USA","nome":"Invesco EQQQ Nasdaq-100 (Acc)","isin":"IE00BFZXGZ54","ticker":"EQAC","yahoo":["EQAC.MI","EQQB.DE"],"tassa":26},
+  {"id":"xdwt","cat":"Azioni settori","nome":"Xtrackers MSCI World Information Technology 1C","isin":"IE00BM67HT60","ticker":"XDWT","yahoo":["XDWT.MI","XDWT.DE"],"tassa":26},
+  {"id":"smea","cat":"Azioni Europa","nome":"iShares Core MSCI Europe (Acc)","isin":"IE00B4K48X80","ticker":"SMEA","yahoo":["SMEA.MI","EUNK.DE"],"tassa":26},
+  {"id":"csmib","cat":"Azioni Italia","nome":"iShares FTSE MIB (Acc)","isin":"IE00B53L4X51","ticker":"CSMIB","yahoo":["CSMIB.MI","SXRY.DE"],"tassa":26},
+  {"id":"eimi","cat":"Azioni emergenti","nome":"iShares Core MSCI EM IMI (Acc)","isin":"IE00BKM4GZ66","ticker":"EIMI","yahoo":["EIMI.MI","IS3N.DE"],"tassa":26},
+  {"id":"iusn","cat":"Azioni small cap","nome":"iShares MSCI World Small Cap (Acc)","isin":"IE00BF4RFH31","ticker":"IUSN","yahoo":["IUSN.MI","IUSN.DE"],"tassa":26},
+  {"id":"xgle","cat":"Obbligazioni","nome":"Xtrackers II Eurozone Government Bond 1C","isin":"LU0290355717","ticker":"XGLE","yahoo":["XGLE.MI","XGLE.DE"],"tassa":12.5},
+  {"id":"em13","cat":"Obbligazioni","nome":"Amundi Euro Government Bond 1-3Y (Acc)","isin":"LU1650487413","ticker":"EM13","yahoo":["EM13.MI","EM13.PA"],"tassa":12.5},
+  {"id":"ibci","cat":"Obbligazioni","nome":"iShares € Inflation Linked Govt Bond (Acc)","isin":"IE00B0M62X26","ticker":"IBCI","yahoo":["IBCI.MI","IBCI.DE"],"tassa":12.5},
+  {"id":"aggh","cat":"Obbligazioni","nome":"iShares Core Global Aggregate Bond EUR Hedged (Acc)","isin":"IE00BDBRDM35","ticker":"AGGH","yahoo":["AGGH.MI","EUNA.DE"],"tassa":26},
+  {"id":"sgld","cat":"Oro","nome":"Invesco Physical Gold ETC","isin":"IE00B579F325","ticker":"SGLD","yahoo":["SGLD.MI","8PSG.DE"],"tassa":26},
+  {"id":"phau","cat":"Oro","nome":"WisdomTree Physical Gold ETC","isin":"JE00B1VS3770","ticker":"PHAU","yahoo":["PHAU.MI","VZLD.DE"],"tassa":26},
+  {"id":"xeon","cat":"Liquidità","nome":"Xtrackers II EUR Overnight Rate Swap 1C","isin":"LU0290358497","ticker":"XEON","yahoo":["XEON.MI","XEON.DE"],"tassa":26}
+]
