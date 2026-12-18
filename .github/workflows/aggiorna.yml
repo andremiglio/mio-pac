@@ -1,0 +1,37 @@
+name: Il mio PAC - aggiorna
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['aggiorna.py', 'config.json', '.github/workflows/aggiorna.yml']
+  schedule:
+    - cron: '17 17 * * 1-5'   # nei giorni di Borsa, dopo la chiusura (18:17 ora italiana d'inverno)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pac
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prezzi e calcoli
+        run: python aggiorna.py
+      - name: Salva
+        run: |
+          git config user.name "robot-pac"
+          git config user.email "robot-pac@users.noreply.github.com"
+          git add dati.json
+          git diff --cached --quiet && echo "niente di nuovo" && exit 0
+          git commit -m "PAC: dati aggiornati [skip ci]"
+          git pull --rebase -q
+          git push
